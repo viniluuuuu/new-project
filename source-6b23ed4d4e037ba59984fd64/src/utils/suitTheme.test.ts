@@ -2,19 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getNextSuitMode, getSuitTheme, TOP_TELEMETRY_METRICS } from './suitTheme';
 
-test('Iron Spider theme features Crimson, Gold & Arc Cyan palette', () => {
+test('Iron Spider theme uses the warm crimson, ember and solar palette', () => {
   const theme = getSuitTheme('iron-spider');
-  assert.equal(theme.primary, '#E62429');
-  assert.equal(theme.secondary, '#FFD700');
-  assert.equal(theme.accent, '#00F0FF');
-  assert.equal(theme.coreReactorHex, 0x00f0ff);
+  assert.equal(theme.primary, '#EF4444');
+  assert.equal(theme.secondary, '#F97316');
+  assert.equal(theme.accent, '#FACC15');
+  assert.equal(theme.coreReactorHex, 0xfacc15);
 });
 
-test('Mark LXXXV theme features Arc Reactor Cyan, Gold & Crimson palette', () => {
+test('Mark LXXXV theme keeps the same three warm colors in an alternate order', () => {
   const theme = getSuitTheme('mark-lxxxv');
-  assert.equal(theme.primary, '#00F0FF');
-  assert.equal(theme.secondary, '#FFD700');
-  assert.equal(theme.accent, '#E62429');
+  assert.equal(theme.primary, '#F97316');
+  assert.equal(theme.secondary, '#FACC15');
+  assert.equal(theme.accent, '#EF4444');
 });
 
 test('getNextSuitMode toggles cleanly between Iron Spider and Mark LXXXV', () => {

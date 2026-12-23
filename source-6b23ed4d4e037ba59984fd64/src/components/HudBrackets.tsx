@@ -13,7 +13,7 @@ export function StarkSpiderCrestIcon({ className = 'w-7 h-7' }: { className?: st
         points="16,20 48,20 32,50"
         stroke="var(--suit-accent)"
         strokeWidth="1.8"
-        fill="rgba(0, 240, 255, 0.08)"
+        fill="var(--suit-spider-web)"
       />
       {/* Iconic Spider Silhouette Centered Over Reactor */}
       <ellipse cx="32" cy="31" rx="4.2" ry="6.2" fill="var(--suit-primary)" />

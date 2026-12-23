@@ -51,6 +51,7 @@ export function TopTelemetryBar({ suitMode, activePage, onNavigate }: TopTelemet
           {items.map((item) => (
             <a
               key={item.id}
+              data-web-target={`section-${item.id}`}
               href={item.id === 'hero' ? '/' : `/${item.id}`}
               onClick={(event) => {
                 event.preventDefault();
@@ -114,6 +115,7 @@ export function TopTelemetryBar({ suitMode, activePage, onNavigate }: TopTelemet
             {[...items, { id: 'contact', label: 'Contact' }].map((item) => (
               <a
                 key={item.id}
+                data-web-target={`section-${item.id}`}
                 href={item.id === 'hero' ? '/' : `/${item.id}`}
                 onClick={(event) => {
                   event.preventDefault();

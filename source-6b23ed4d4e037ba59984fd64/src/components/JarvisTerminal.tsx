@@ -5,6 +5,7 @@ import {
   JarvisQueryResult,
   queryJarvis,
   QUICK_TERMINAL_PROMPTS,
+  WebShooterCommand,
 } from '../utils/jarvisEngine';
 import { SpiderWebRadialOverlay } from './HudBrackets';
 
@@ -18,6 +19,7 @@ export interface TerminalEntry {
 interface JarvisTerminalProps {
   onReactorSurge: (intensity: number) => void;
   onNavigateFromTerminal: (sectionId: string, protocolId?: string) => void;
+  onWebCommand: (command: WebShooterCommand) => void;
   externalPrompt?: { text: string; nonce: number } | null;
 }
 
@@ -26,6 +28,7 @@ const INITIAL_RESULT = queryJarvis('Tell me about Vinil');
 export function JarvisTerminal({
   onReactorSurge,
   onNavigateFromTerminal,
+  onWebCommand,
   externalPrompt,
 }: JarvisTerminalProps) {
   const [inputValue, setInputValue] = useState('');
@@ -72,6 +75,16 @@ export function JarvisTerminal({
     hudAudio.play('terminal-submit');
     setInputValue('');
     setIsLoading(true);
+
+    const localCommand = queryJarvis(trimmed);
+    if (localCommand.webShooterCommand) {
+      appendResponse(trimmed, localCommand);
+      onWebCommand(localCommand.webShooterCommand);
+      onReactorSurge(localCommand.reactorIntensity);
+      window.setTimeout(() => hudAudio.play('terminal-response'), 95);
+      setIsLoading(false);
+      return;
+    }
 
     const history = entries
       .filter((entry) => entry.id !== 'init-1')
@@ -157,7 +170,7 @@ export function JarvisTerminal({
       window.clearTimeout(timeoutId);
       setIsLoading(false);
     }
-  }, [entries, onReactorSurge]);
+  }, [entries, onReactorSurge, onWebCommand]);
 
   useEffect(() => {
     if (!externalPrompt || externalPrompt.nonce === lastHandledNonce) return;

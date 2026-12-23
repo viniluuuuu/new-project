@@ -11,12 +11,15 @@ export interface JarvisQueryResult {
   headline: string;
   answer: string;
   highlights: string[];
+  webShooterCommand?: WebShooterCommand;
   sources?: { title: string; url: string }[];
   targetSection?: 'hero' | 'terminal' | 'protocols' | 'skills' | 'experience' | 'certifications' | 'awards' | 'contact';
   highlightProtocolId?: string;
   suggestedFollowUps: string[];
   reactorIntensity: number;
 }
+
+export type WebShooterCommand = 'activate' | 'disable' | 'effects-on';
 
 export const QUICK_TERMINAL_PROMPTS: string[] = [
   'Tell me about Vinil',
@@ -40,6 +43,53 @@ interface IntentRule {
 }
 
 const INTENT_RULES: IntentRule[] = [
+  {
+    id: 'web-mode-activate',
+    exactPhrases: ['activate web mode', 'enable web mode', 'turn on web mode', 'web systems online'],
+    keywords: [],
+    build: () => ({
+      intentId: 'web-mode-activate',
+      headline: 'WEB SYSTEMS // ONLINE',
+      answer: 'Web systems online. Ready to explore.',
+      highlights: ['Shift + click any highlighted target to fire a web.'],
+      webShooterCommand: 'activate',
+      suggestedFollowUps: ['Show projects', 'Disable web shooter'],
+      reactorIntensity: 1.0,
+    }),
+  },
+  {
+    id: 'web-mode-disable',
+    exactPhrases: [
+      'disable web shooter',
+      'disable web mode',
+      'deactivate web mode',
+      'turn off web mode',
+    ],
+    keywords: [],
+    build: () => ({
+      intentId: 'web-mode-disable',
+      headline: 'WEB SYSTEMS // OFFLINE',
+      answer: 'Web shooter disabled. Standard navigation remains active.',
+      highlights: ['You can still use Shift + click to fire a one-off web.'],
+      webShooterCommand: 'disable',
+      suggestedFollowUps: ['Activate web mode', 'Show projects'],
+      reactorIntensity: 0.8,
+    }),
+  },
+  {
+    id: 'web-effects-activate',
+    exactPhrases: ['activate web effects', 'enable web effects', 'turn on web effects'],
+    keywords: [],
+    build: () => ({
+      intentId: 'web-effects-activate',
+      headline: 'WEB EFFECTS // ENABLED',
+      answer: 'Web effects enabled.',
+      highlights: ['Cyan strands and impact effects are ready.'],
+      webShooterCommand: 'effects-on',
+      suggestedFollowUps: ['Activate web mode', 'Show projects'],
+      reactorIntensity: 0.9,
+    }),
+  },
   {
     id: 'about-vinil',
     exactPhrases: ['tell me about vinil', 'who is vinil', 'about vinil', 'summary'],

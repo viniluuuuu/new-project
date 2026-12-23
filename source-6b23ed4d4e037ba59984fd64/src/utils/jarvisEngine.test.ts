@@ -44,3 +44,22 @@ test('handles empty input and unknown input gracefully', () => {
   assert.equal(unknown.intentId, 'fallback');
   assert.ok(unknown.suggestedFollowUps.length > 0);
 });
+
+test('routes Nexus web-shooter voice commands to local controls', () => {
+  const activate = queryJarvis('Hey Nexus, activate web mode.');
+  assert.equal(activate.intentId, 'web-mode-activate');
+  assert.equal(activate.webShooterCommand, 'activate');
+  assert.equal(activate.answer, 'Web systems online. Ready to explore.');
+
+  const disable = queryJarvis('Disable web shooter');
+  assert.equal(disable.webShooterCommand, 'disable');
+
+  const effects = queryJarvis('Activate web effects');
+  assert.equal(effects.webShooterCommand, 'effects-on');
+});
+
+test('show my projects continues to resolve to the project section', () => {
+  const result = queryJarvis('Show my projects');
+  assert.equal(result.intentId, 'projects');
+  assert.equal(result.targetSection, 'protocols');
+});

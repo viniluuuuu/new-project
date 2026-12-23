@@ -2,6 +2,7 @@ import { ArrowDownRight, Github, Pause, Play, Shield, Terminal, Volume2, VolumeX
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { getSuitTheme, SuitMode } from '../utils/suitTheme';
 import { SpiderWebRadialOverlay } from './HudBrackets';
+import { AnimatedCityBackdrop } from './AnimatedCityBackdrop';
 
 interface HeroHudSectionProps {
   suitMode: SuitMode;
@@ -29,6 +30,8 @@ export function HeroHudSection({
       id="hero"
       className="relative z-10 mx-auto flex min-h-screen max-w-[1360px] flex-col justify-between px-4 pt-24 pb-10 sm:px-8"
     >
+      <AnimatedCityBackdrop />
+
       {/* Subtle Spider-web radial accent anchored behind top-left stage */}
       <SpiderWebRadialOverlay
         className="absolute -top-10 -left-24 h-[440px] w-[440px] opacity-[0.07]"

@@ -165,7 +165,7 @@ export function ExperienceAndCredentials() {
                     className="flex h-10 w-10 shrink-0 items-center justify-center border"
                     style={{
                       borderColor: 'var(--suit-secondary)',
-                      backgroundColor: 'rgba(255, 215, 0, 0.08)',
+                      backgroundColor: 'var(--suit-glow-soft)',
                     }}
                   >
                     <Award className="h-5 w-5" style={{ color: 'var(--suit-secondary)' }} />

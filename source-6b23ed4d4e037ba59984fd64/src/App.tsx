@@ -9,9 +9,11 @@ import { HeroHudSection } from './components/HeroHudSection';
 import { JarvisTerminal } from './components/JarvisTerminal';
 import { TopTelemetryBar } from './components/TopTelemetryBar';
 import { AvengersAssembly } from './components/AvengersAssembly';
+import { WebShooter } from './components/WebShooter';
 import { OrbitSkillNode, ProtocolProject } from './data/portfolioData';
 import { hudAudio } from './utils/hudAudio';
 import { getNextSuitMode, getSuitTheme, SuitMode } from './utils/suitTheme';
+import { WebShooterCommand } from './utils/jarvisEngine';
 
 export default function App() {
   const [suitMode, setSuitMode] = useState<SuitMode>('iron-spider');
@@ -32,6 +34,8 @@ export default function App() {
     return false;
   });
   const [audioMuted, setAudioMuted] = useState<boolean>(false);
+  const [webMode, setWebMode] = useState(false);
+  const [webEffectsEnabled, setWebEffectsEnabled] = useState(true);
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
   const toastIdRef = useRef(0);
 
@@ -93,6 +97,7 @@ export default function App() {
   }, [audioMuted]);
 
   useEffect(() => {
+    const clickImpactTimers = new WeakMap<HTMLElement, number>();
     const unlockAudio = () => hudAudio.unlock();
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -109,6 +114,30 @@ export default function App() {
       const target = e.target as HTMLElement | null;
       const interactive = target?.closest('button, a, [role="button"]') as HTMLElement | null;
       if (!interactive) return;
+
+      if (document.documentElement.getAttribute('data-reduced-motion') !== 'true') {
+        const previousTimer = clickImpactTimers.get(interactive);
+        if (previousTimer !== undefined) window.clearTimeout(previousTimer);
+
+        const bounds = interactive.getBoundingClientRect();
+        const clickX =
+          e.detail === 0 ? bounds.width / 2 : Math.max(0, Math.min(bounds.width, e.clientX - bounds.left));
+        const clickY =
+          e.detail === 0 ? bounds.height / 2 : Math.max(0, Math.min(bounds.height, e.clientY - bounds.top));
+        interactive.style.setProperty('--click-x', `${clickX}px`);
+        interactive.style.setProperty('--click-y', `${clickY}px`);
+        interactive.classList.remove('hud-click-impact');
+        void interactive.offsetWidth;
+        interactive.classList.add('hud-click-impact');
+        clickImpactTimers.set(
+          interactive,
+          window.setTimeout(() => {
+            interactive.classList.remove('hud-click-impact');
+            clickImpactTimers.delete(interactive);
+          }, 560)
+        );
+      }
+
       const customSound = interactive.getAttribute('data-hud-sound');
       if (customSound === 'terminal' || interactive.getAttribute('data-testid') === 'suit-mode-toggle') {
         return;
@@ -197,6 +226,39 @@ export default function App() {
     notify(nextMuted ? 'UI sound effects muted.' : 'UI sound effects enabled.');
   }, [audioMuted, notify]);
 
+  const handleWebModeChange = useCallback(
+    (enabled: boolean) => {
+      setWebMode(enabled);
+      if (enabled) {
+        notify('Web systems online. Ready to explore.');
+      } else {
+        notify('Web shooter disabled.');
+      }
+    },
+    [notify]
+  );
+
+  const handleWebEffectsChange = useCallback(
+    (enabled: boolean) => {
+      setWebEffectsEnabled(enabled);
+      notify(enabled ? 'Web effects enabled.' : 'Web effects disabled.');
+    },
+    [notify]
+  );
+
+  const handleWebShooterCommand = useCallback(
+    (command: WebShooterCommand) => {
+      if (command === 'activate') {
+        handleWebModeChange(true);
+      } else if (command === 'disable') {
+        handleWebModeChange(false);
+      } else {
+        handleWebEffectsChange(true);
+      }
+    },
+    [handleWebEffectsChange, handleWebModeChange]
+  );
+
   const handleNavigateFromTerminal = useCallback(
     (sectionId: string, protocolId?: string) => {
       if (protocolId) {
@@ -277,6 +339,13 @@ export default function App() {
 
       {/* Clean 3-Zone Top Bar */}
       <TopTelemetryBar suitMode={suitMode} activePage={activePage} onNavigate={navigateToPage} />
+      <WebShooter
+        active={webMode}
+        effectsEnabled={webEffectsEnabled}
+        reducedMotion={reducedMotion}
+        onModeChange={handleWebModeChange}
+        onEffectsChange={handleWebEffectsChange}
+      />
 
       <main id="main-content" ref={mainContentRef} tabIndex={-1}>
         {activePage === 'hero' && (
@@ -298,6 +367,7 @@ export default function App() {
           <JarvisTerminal
             onReactorSurge={(intensity) => triggerReactorSurge(intensity, { x: -0.3, y: 0 })}
             onNavigateFromTerminal={handleNavigateFromTerminal}
+            onWebCommand={handleWebShooterCommand}
             externalPrompt={externalTerminalPrompt}
           />
         )}

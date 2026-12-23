@@ -120,7 +120,7 @@ function createSkillBadgeTexture(
     ctx.closePath();
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(255, 215, 0, 0.9)';
+    ctx.strokeStyle = 'rgba(249, 115, 22, 0.9)';
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
@@ -152,11 +152,11 @@ const _targetSecondary = new THREE.Color();
 const _targetAccent = new THREE.Color();
 const _targetCoreReactor = new THREE.Color();
 const _targetWaldo = new THREE.Color();
-const _curPrimary = new THREE.Color(0xe62429);
-const _curSecondary = new THREE.Color(0xffd700);
-const _curAccent = new THREE.Color(0x00f0ff);
-const _curCoreReactor = new THREE.Color(0x00f0ff);
-const _curWaldo = new THREE.Color(0xffd700);
+const _curPrimary = new THREE.Color(0xef4444);
+const _curSecondary = new THREE.Color(0xf97316);
+const _curAccent = new THREE.Color(0xfacc15);
+const _curCoreReactor = new THREE.Color(0xfacc15);
+const _curWaldo = new THREE.Color(0xf97316);
 const _plasmaColor = new THREE.Color();
 const _whiteHot = new THREE.Color(0xffffff);
 const _zAxis = new THREE.Vector3(0, 0, 1);
@@ -267,11 +267,11 @@ export function ArcReactorCanvas({
     keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
 
-    const coreLight = new THREE.PointLight(0x00f0ff, 6.8, 22, 1.5);
+    const coreLight = new THREE.PointLight(0xfacc15, 6.8, 22, 1.5);
     coreLight.position.set(0, 0, 0.6);
     scene.add(coreLight);
 
-    const rimLight = new THREE.PointLight(0xe62429, 3.6, 18, 1.5);
+    const rimLight = new THREE.PointLight(0xef4444, 3.6, 18, 1.5);
     rimLight.position.set(-4, -3, -3);
     scene.add(rimLight);
 
@@ -297,7 +297,7 @@ export function ArcReactorCanvas({
     const plasmaGeo = new THREE.IcosahedronGeometry(0.7, 2);
     const plasmaMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      emissive: 0x00f0ff,
+      emissive: 0xfacc15,
       emissiveIntensity: 2.2,
       roughness: 0.15,
       metalness: 0.1,
@@ -309,7 +309,7 @@ export function ArcReactorCanvas({
     const innerLatticeGeo = new THREE.IcosahedronGeometry(0.94, 1);
     const innerLatticeWire = new THREE.WireframeGeometry(innerLatticeGeo);
     const innerLatticeMat = new THREE.LineBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xfacc15,
       transparent: true,
       opacity: 0.72,
     });
@@ -318,7 +318,7 @@ export function ArcReactorCanvas({
 
     const haloMat = new THREE.SpriteMaterial({
       map: glowTexture,
-      color: 0x00f0ff,
+      color: 0xfacc15,
       transparent: true,
       opacity: 0.76,
       blending: THREE.AdditiveBlending,
@@ -330,11 +330,11 @@ export function ArcReactorCanvas({
 
     const collarGeo = new THREE.TorusGeometry(1.18, 0.085, 16, 48);
     const collarMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe62429,
+      color: 0xef4444,
       metalness: 0.9,
       roughness: 0.22,
       clearcoat: 0.85,
-      emissive: 0xe62429,
+      emissive: 0xef4444,
       emissiveIntensity: 0.18,
     });
     reactorGroup.add(new THREE.Mesh(collarGeo, collarMat));
@@ -342,11 +342,11 @@ export function ArcReactorCanvas({
     // Iconic Mark VI / Mark LXXXV inverted Arc Reactor triangular frame
     const triBezelGeo = new THREE.TorusGeometry(1.0, 0.055, 8, 3);
     const triBezelMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffd700,
+      color: 0xf97316,
       metalness: 0.94,
       roughness: 0.18,
       clearcoat: 0.9,
-      emissive: 0x00f0ff,
+      emissive: 0xfacc15,
       emissiveIntensity: 0.28,
     });
     const triBezelMesh = new THREE.Mesh(triBezelGeo, triBezelMat);
@@ -371,11 +371,11 @@ export function ArcReactorCanvas({
     coilGeo.center();
 
     const coilArmorMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffd700,
+      color: 0xf97316,
       metalness: 0.92,
       roughness: 0.2,
       clearcoat: 0.75,
-      emissive: 0xe62429,
+      emissive: 0xef4444,
       emissiveIntensity: 0.3,
     });
 
@@ -419,18 +419,18 @@ export function ArcReactorCanvas({
     masterCore.add(waldoGroup);
 
     const waldoArmorMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffd700,
+      color: 0xf97316,
       metalness: 0.94,
       roughness: 0.18,
       clearcoat: 0.9,
-      emissive: 0xe62429,
+      emissive: 0xef4444,
       emissiveIntensity: 0.14,
     });
     const waldoJointMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe62429,
+      color: 0xef4444,
       metalness: 0.88,
       roughness: 0.25,
-      emissive: 0x00f0ff,
+      emissive: 0xfacc15,
       emissiveIntensity: 0.35,
     });
     const waldoTipGeo = new THREE.ConeGeometry(0.08, 0.42, 6);
@@ -487,7 +487,7 @@ export function ArcReactorCanvas({
     const icoGeo = new THREE.IcosahedronGeometry(2.65, 1);
     const webWireGeo = new THREE.WireframeGeometry(icoGeo);
     const webLineMat = new THREE.LineBasicMaterial({
-      color: 0xe62429,
+      color: 0xef4444,
       transparent: true,
       opacity: 0.36,
     });
@@ -529,7 +529,7 @@ export function ArcReactorCanvas({
     }
 
     const nodeGeo = new THREE.OctahedronGeometry(0.065, 0);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xffd700 });
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
     const webNodesInstanced = new THREE.InstancedMesh(nodeGeo, nodeMat, uniqueVerts.length);
     for (let i = 0; i < uniqueVerts.length; i++) {
       _mat4.makeTranslation(uniqueVerts[i].x, uniqueVerts[i].y, uniqueVerts[i].z);
@@ -541,7 +541,7 @@ export function ArcReactorCanvas({
 
     const packetCount = Math.min(36, edges.length);
     const packetGeo = new THREE.SphereGeometry(0.044, 8, 8);
-    const packetMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+    const packetMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
     const packetInstanced = new THREE.InstancedMesh(packetGeo, packetMat, packetCount);
     packetInstanced.frustumCulled = false;
     webGroup.add(packetInstanced);
@@ -565,7 +565,7 @@ export function ArcReactorCanvas({
     ringsGroup.add(ring1Group);
 
     const arcMat1 = new THREE.MeshBasicMaterial({
-      color: 0xe62429,
+      color: 0xef4444,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.72,
@@ -584,7 +584,7 @@ export function ArcReactorCanvas({
     const dialPlaneGeo = new THREE.PlaneGeometry(7.0, 7.0);
     const dialPlaneMat = new THREE.MeshBasicMaterial({
       map: dialTexture,
-      color: 0xffd700,
+      color: 0xf97316,
       transparent: true,
       opacity: 0.65,
       side: THREE.DoubleSide,
@@ -594,7 +594,7 @@ export function ArcReactorCanvas({
 
     const ring2TorusGeo = new THREE.TorusGeometry(3.42, 0.022, 8, 96);
     const ring2TorusMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xfacc15,
       transparent: true,
       opacity: 0.55,
     });
@@ -637,7 +637,7 @@ export function ArcReactorCanvas({
 
     const orbitTrackGeo = new THREE.TorusGeometry(4.45, 0.012, 8, 128);
     const orbitTrackMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xfacc15,
       transparent: true,
       opacity: 0.28,
     });
@@ -647,8 +647,8 @@ export function ArcReactorCanvas({
 
     const crystalGeo = new THREE.OctahedronGeometry(0.2, 0);
     const crystalMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe62429,
-      emissive: 0x00f0ff,
+      color: 0xef4444,
+      emissive: 0xfacc15,
       emissiveIntensity: 0.78,
       metalness: 0.85,
       roughness: 0.2,
@@ -724,7 +724,7 @@ export function ArcReactorCanvas({
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0xe62429,
+      color: 0xef4444,
       size: 0.085,
       map: glowTexture,
       transparent: true,
@@ -749,7 +749,7 @@ export function ArcReactorCanvas({
     const streamGeo = new THREE.BufferGeometry();
     streamGeo.setAttribute('position', new THREE.BufferAttribute(streamPositions, 3));
     const streamMat = new THREE.PointsMaterial({
-      color: 0xffd700,
+      color: 0xf97316,
       size: 0.075,
       map: glowTexture,
       transparent: true,
@@ -763,7 +763,7 @@ export function ArcReactorCanvas({
     const sparkCount = 44;
     const sparkGeo = new THREE.BoxGeometry(0.05, 0.05, 0.16);
     const sparkMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xfacc15,
       transparent: true,
       opacity: 0.85,
     });
@@ -811,7 +811,7 @@ export function ArcReactorCanvas({
     // Expanding Arc Reactor shockwave ring on UI bursts
     const shockwaveGeo = new THREE.RingGeometry(0.93, 0.97, 64);
     const shockwaveMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xfacc15,
       transparent: true,
       opacity: 0,
       side: THREE.DoubleSide,
@@ -937,7 +937,7 @@ export function ArcReactorCanvas({
       }
 
       const surge = surgeStateRef.current.boost;
-      const speedMult = isReduced ? 0 : 1 + surge * 2.4;
+      const speedMult = isReduced ? 0 : 1.5 + surge * 2.4;
 
       elapsed += dt * speedMult;
 

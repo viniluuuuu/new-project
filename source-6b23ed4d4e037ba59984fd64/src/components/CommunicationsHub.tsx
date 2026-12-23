@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Calendar, Check, Copy, Download, ExternalLink, Github, Mail, X } from 'lucide-react';
-import { generateResumeText, PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { SpiderWebRadialOverlay } from './HudBrackets';
 
 interface CommunicationsHubProps {
@@ -34,16 +34,12 @@ export function CommunicationsHub({ onReactorSurge, onNotify }: CommunicationsHu
   };
 
   const handleDownloadResume = () => {
-    const content = generateResumeText();
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Vinil_Nagaraj_Resume.txt';
+    link.href = `${import.meta.env.BASE_URL}Vinil_Nagaraj_Resume.pdf`;
+    link.download = 'Vinil_Nagaraj_Resume.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
     setResumeDownloaded(true);
     onReactorSurge?.(1.2);
     onNotify?.('Resume downloaded.');

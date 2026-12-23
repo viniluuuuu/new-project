@@ -1,6 +1,7 @@
 import { Layers, Terminal } from 'lucide-react';
 import { DEPLOYED_PROTOCOLS, ProtocolProject } from '../data/portfolioData';
 import { SpiderWebRadialOverlay } from './HudBrackets';
+import { WebSwingCard } from './WebShooter';
 
 interface DeployedProtocolsProps {
   selectedProtocolId: string;
@@ -63,6 +64,7 @@ export function DeployedProtocols({
               <button
                 key={protocol.id}
                 type="button"
+                data-web-target={`project-select-${protocol.id}`}
                 onClick={() => onSelectProtocol(protocol.id)}
                 aria-pressed={isSelected}
                 className="flex w-full items-start justify-between gap-4 px-4 py-5 text-left transition-colors hover:bg-white/5 cursor-pointer"
@@ -101,7 +103,10 @@ export function DeployedProtocols({
         </div>
 
         {/* Right: Chamfered Stark-Parker Active Dossier */}
-        <div className="armor-chamfer stark-surface-elevated relative overflow-hidden flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
+        <WebSwingCard
+          targetId={`project-${activeProtocol.id}`}
+          className="comic-dossier-panel armor-chamfer stark-surface-elevated relative overflow-hidden flex flex-col justify-between p-6 sm:p-9 lg:col-span-7"
+        >
           <SpiderWebRadialOverlay className="absolute -right-20 -bottom-20 h-72 w-72 opacity-[0.07]" />
 
           <div className="relative z-10">
@@ -168,7 +173,7 @@ export function DeployedProtocols({
             <Terminal className="h-4 w-4" />
             <span>Ask Web-Sense About {activeProtocol.code}</span>
           </button>
-        </div>
+        </WebSwingCard>
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ export type HudSoundCue =
   | 'terminal-submit'
   | 'terminal-response'
   | 'suit-switch'
+  | 'web-shoot'
   | 'error';
 
 export interface SoundToneStep {
@@ -137,6 +138,19 @@ export const HUD_SOUND_PROFILES: Record<HudSoundCue, HudSoundProfile> = {
         durationSec: 0.095,
         delaySec: 0.055,
         gain: 0.055,
+      },
+    ],
+  },
+  'web-shoot': {
+    cooldownMs: 100,
+    steps: [
+      {
+        wave: 'triangle',
+        startHz: 520,
+        endHz: 1420,
+        durationSec: 0.095,
+        delaySec: 0,
+        gain: 0.032,
       },
     ],
   },
